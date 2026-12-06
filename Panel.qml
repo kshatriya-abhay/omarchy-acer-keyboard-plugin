@@ -13,6 +13,8 @@ import "Model.js" as Model
 // bundled kbd-rgb helper) and is the source of truth for the UI.
 Panel {
   id: root
+  readonly property color panelForeground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property string panelFontFamily: bar ? bar.fontFamily : Style.font.family
   moduleName: "kshatriya-abhay.acer-keyboard"
   ipcTarget: "kshatriya-abhay.acer-keyboard"
 
@@ -565,7 +567,7 @@ Panel {
                 id: warningIcon
                 text: "⚠"
                 color: Commons.Color.urgent
-                font.family: root.bar.fontFamily
+                font.family: root.panelFontFamily
                 font.pixelSize: Style.font.body
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -576,7 +578,7 @@ Panel {
                   ? root.availabilityIssue
                   : "Acer keyboard control is unavailable."
                 color: Commons.Color.urgent
-                font.family: root.bar.fontFamily
+                font.family: root.panelFontFamily
                 font.pixelSize: Style.font.caption
                 wrapMode: Text.Wrap
                 width: warningRow.width - warningIcon.width - warningRow.spacing
@@ -593,8 +595,8 @@ Panel {
             Text {
               id: heroIcon
               text: "󰌌"
-              color: root.bar.foreground
-              font.family: root.bar.fontFamily
+              color: root.panelForeground
+              font.family: root.panelFontFamily
               font.pixelSize: Style.font.display
               opacity: root.poweredOn ? 1.0 : 0.5
               anchors.left: parent.left
@@ -610,7 +612,7 @@ Panel {
               checked: root.poweredOn
               enabled: root.available
               hasCursor: root.headerHasCursor
-              foreground: root.bar.foreground
+              foreground: root.panelForeground
               anchors.right: parent.right
               anchors.verticalCenter: parent.verticalCenter
               onHovered: function(on) {
@@ -623,7 +625,7 @@ Panel {
               PanelToolTip {
                 visible: powerSwitch.containsMouse
                 text: root.poweredOn ? "Turn off keyboard backlight" : "Turn on keyboard backlight"
-                fontFamily: root.bar.fontFamily
+                fontFamily: root.panelFontFamily
               }
             }
 
@@ -638,8 +640,8 @@ Panel {
 
               Text {
                 text: "Keyboard"
-                color: root.bar.foreground
-                font.family: root.bar.fontFamily
+                color: root.panelForeground
+                font.family: root.panelFontFamily
                 font.pixelSize: Style.font.title
                 font.bold: true
                 elide: Text.ElideRight
@@ -648,8 +650,8 @@ Panel {
 
               Text {
                 text: Model.modeLabel(root.mode).toUpperCase() + " · " + root.hexValue.toUpperCase()
-                color: Qt.darker(root.bar.foreground, 1.4)
-                font.family: root.bar.fontFamily
+                color: Qt.darker(root.panelForeground, 1.4)
+                font.family: root.panelFontFamily
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 font.letterSpacing: 1.2
@@ -661,7 +663,7 @@ Panel {
 
           // ---------- Brightness ----------
           PanelSeparator {
-            foreground: root.bar.foreground
+            foreground: root.panelForeground
           }
 
           Column {
@@ -675,8 +677,8 @@ Panel {
               PanelSectionHeader {
                 id: brightnessHeader
                 text: "BRIGHTNESS"
-                foreground: root.bar.foreground
-                fontFamily: root.bar.fontFamily
+                foreground: root.panelForeground
+                fontFamily: root.panelFontFamily
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -684,8 +686,8 @@ Panel {
               Text {
                 id: brightnessPercent
                 text: Math.round(brightnessSlider.dragging ? brightnessSlider.liveValue : root.brightnessPercent) + "%"
-                color: Qt.darker(root.bar.foreground, 1.4)
-                font.family: root.bar.fontFamily
+                color: Qt.darker(root.panelForeground, 1.4)
+                font.family: root.panelFontFamily
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 anchors.right: parent.right
@@ -700,7 +702,7 @@ Panel {
               height: brightnessSlider.implicitHeight + Style.spacing.controlGap
               hasCursor: root.cursorActive && root.focusSection === "brightness" && root.selectedIndex === -1
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(brightnessRow)
-              foreground: root.bar.foreground
+              foreground: root.panelForeground
               outline: true
 
               PanelSlider {
@@ -735,7 +737,7 @@ Panel {
 
           // ---------- Mode ----------
           PanelSeparator {
-            foreground: root.bar.foreground
+            foreground: root.panelForeground
           }
 
           Column {
@@ -749,8 +751,8 @@ Panel {
               PanelSectionHeader {
                 id: modeHeader
                 text: "MODE"
-                foreground: root.bar.foreground
-                fontFamily: root.bar.fontFamily
+                foreground: root.panelForeground
+                fontFamily: root.panelFontFamily
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -758,8 +760,8 @@ Panel {
               Text {
                 id: modeValue
                 text: Model.modeLabel(root.mode)
-                color: Qt.darker(root.bar.foreground, 1.4)
-                font.family: root.bar.fontFamily
+                color: Qt.darker(root.panelForeground, 1.4)
+                font.family: root.panelFontFamily
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 anchors.right: parent.right
@@ -774,7 +776,7 @@ Panel {
               height: modeGridContent.implicitHeight + Style.spacing.controlGap
               hasCursor: root.cursorActive && root.focusSection === "mode"
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(modeGrid)
-              foreground: root.bar.foreground
+              foreground: root.panelForeground
               outline: true
 
               Grid {
@@ -801,8 +803,8 @@ Panel {
                     selected: modeButton.modelData.name === root.mode
                     hasCursor: root.cursorActive && root.focusSection === "mode" && root.selectedIndex === index
                     enabled: root.available
-                    foreground: root.bar.foreground
-                    fontFamily: root.bar.fontFamily
+                    foreground: root.panelForeground
+                    fontFamily: root.panelFontFamily
                     onClicked: root.setMode(modeButton.modelData.name)
                     onHovered: function(on) {
                       if (!on) return
@@ -830,8 +832,8 @@ Panel {
               PanelSectionHeader {
                 id: zoneHeader
                 text: "ZONES"
-                foreground: root.bar.foreground
-                fontFamily: root.bar.fontFamily
+                foreground: root.panelForeground
+                fontFamily: root.panelFontFamily
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -839,8 +841,8 @@ Panel {
               Text {
                 id: zoneValue
                 text: root.zone === "all" ? "All" : "Zone " + root.zone
-                color: Qt.darker(root.bar.foreground, 1.4)
-                font.family: root.bar.fontFamily
+                color: Qt.darker(root.panelForeground, 1.4)
+                font.family: root.panelFontFamily
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 anchors.right: parent.right
@@ -855,7 +857,7 @@ Panel {
               height: zoneButtons.implicitHeight + Style.spacing.controlGap
               hasCursor: root.cursorActive && root.focusSection === "zones"
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(zoneRow)
-              foreground: root.bar.foreground
+              foreground: root.panelForeground
               outline: true
 
               Row {
@@ -879,8 +881,8 @@ Panel {
                     selected: zoneButton.modelData.value === root.zone
                     hasCursor: root.cursorActive && root.focusSection === "zones" && root.selectedIndex === index
                     enabled: root.available
-                    foreground: root.bar.foreground
-                    fontFamily: root.bar.fontFamily
+                    foreground: root.panelForeground
+                    fontFamily: root.panelFontFamily
                     onClicked: root.setZone(zoneButton.modelData.value)
                     onHovered: function(on) {
                       if (!on) return
@@ -908,8 +910,8 @@ Panel {
               PanelSectionHeader {
                 id: speedHeader
                 text: "SPEED"
-                foreground: root.bar.foreground
-                fontFamily: root.bar.fontFamily
+                foreground: root.panelForeground
+                fontFamily: root.panelFontFamily
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -917,8 +919,8 @@ Panel {
               Text {
                 id: speedValue
                 text: speedSlider.dragging ? speedSlider.liveValue : root.speed
-                color: Qt.darker(root.bar.foreground, 1.4)
-                font.family: root.bar.fontFamily
+                color: Qt.darker(root.panelForeground, 1.4)
+                font.family: root.panelFontFamily
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 anchors.right: parent.right
@@ -933,7 +935,7 @@ Panel {
               height: speedSlider.implicitHeight + Style.spacing.controlGap
               hasCursor: root.cursorActive && root.focusSection === "speed" && root.selectedIndex === -1
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(speedRow)
-              foreground: root.bar.foreground
+              foreground: root.panelForeground
               outline: true
 
               PanelSlider {
@@ -980,8 +982,8 @@ Panel {
               PanelSectionHeader {
                 id: directionHeader
                 text: "DIRECTION"
-                foreground: root.bar.foreground
-                fontFamily: root.bar.fontFamily
+                foreground: root.panelForeground
+                fontFamily: root.panelFontFamily
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -989,8 +991,8 @@ Panel {
               Text {
                 id: directionValue
                 text: root.direction === 1 ? "Left to Right" : "Right to Left"
-                color: Qt.darker(root.bar.foreground, 1.4)
-                font.family: root.bar.fontFamily
+                color: Qt.darker(root.panelForeground, 1.4)
+                font.family: root.panelFontFamily
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 anchors.right: parent.right
@@ -1005,7 +1007,7 @@ Panel {
               height: directionButtons.implicitHeight + Style.spacing.controlGap
               hasCursor: root.cursorActive && root.focusSection === "direction" && root.selectedIndex === -1
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(directionRow)
-              foreground: root.bar.foreground
+              foreground: root.panelForeground
               outline: true
 
               Row {
@@ -1023,8 +1025,8 @@ Panel {
                   text: "←  Right to Left"
                   selected: root.direction === 2
                   enabled: root.available
-                  foreground: root.bar.foreground
-                  fontFamily: root.bar.fontFamily
+                  foreground: root.panelForeground
+                  fontFamily: root.panelFontFamily
                   onClicked: { root.direction = 2; root.apply() }
                   onHovered: function(on) {
                     if (!on) return
@@ -1040,8 +1042,8 @@ Panel {
                   text: "Left to Right  →"
                   selected: root.direction === 1
                   enabled: root.available
-                  foreground: root.bar.foreground
-                  fontFamily: root.bar.fontFamily
+                  foreground: root.panelForeground
+                  fontFamily: root.panelFontFamily
                   onClicked: { root.direction = 1; root.apply() }
                   onHovered: function(on) {
                     if (!on) return
@@ -1057,7 +1059,7 @@ Panel {
           // ---------- Color (static / breath / shifting / zoom) ----------
           PanelSeparator {
             visible: Model.usesColor(root.mode)
-            foreground: root.bar.foreground
+            foreground: root.panelForeground
           }
 
           Column {
@@ -1072,8 +1074,8 @@ Panel {
               PanelSectionHeader {
                 id: colorHeader
                 text: "COLOR"
-                foreground: root.bar.foreground
-                fontFamily: root.bar.fontFamily
+                foreground: root.panelForeground
+                fontFamily: root.panelFontFamily
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -1084,7 +1086,7 @@ Panel {
                 height: Style.space(18)
                 radius: Style.space(4)
                 color: root.hexValue
-                border.color: Qt.darker(root.bar.foreground, 1.4)
+                border.color: Qt.darker(root.panelForeground, 1.4)
                 border.width: 1
                 anchors.right: parent.right
                 anchors.rightMargin: Style.space(6)
@@ -1098,7 +1100,7 @@ Panel {
               height: redInner.implicitHeight + Style.spacing.controlGap
               hasCursor: root.cursorActive && root.focusSection === "color" && root.selectedIndex === 0
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(redRow)
-              foreground: root.bar.foreground
+              foreground: root.panelForeground
               outline: true
 
               Row {
@@ -1113,8 +1115,8 @@ Panel {
                 Text {
                   id: redLabel
                   text: "R"
-                  color: root.bar.foreground
-                  font.family: root.bar.fontFamily
+                  color: root.panelForeground
+                  font.family: root.panelFontFamily
                   font.pixelSize: Style.font.body
                   font.bold: true
                   width: Style.space(14)
@@ -1144,9 +1146,9 @@ Panel {
                   to: 255
                   stepSize: 1
                   fieldWidth: Style.space(58)
-                  foreground: root.bar.foreground
+                  foreground: root.panelForeground
                   accent: Commons.Color.accent
-                  fontFamily: root.bar.fontFamily
+                  fontFamily: root.panelFontFamily
                   onModified: function(v) { root.red = v; root.queueApply() }
                 }
               }
@@ -1166,7 +1168,7 @@ Panel {
               height: greenInner.implicitHeight + Style.spacing.controlGap
               hasCursor: root.cursorActive && root.focusSection === "color" && root.selectedIndex === 1
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(greenRow)
-              foreground: root.bar.foreground
+              foreground: root.panelForeground
               outline: true
 
               Row {
@@ -1181,8 +1183,8 @@ Panel {
                 Text {
                   id: greenLabel
                   text: "G"
-                  color: root.bar.foreground
-                  font.family: root.bar.fontFamily
+                  color: root.panelForeground
+                  font.family: root.panelFontFamily
                   font.pixelSize: Style.font.body
                   font.bold: true
                   width: Style.space(14)
@@ -1212,9 +1214,9 @@ Panel {
                   to: 255
                   stepSize: 1
                   fieldWidth: Style.space(58)
-                  foreground: root.bar.foreground
+                  foreground: root.panelForeground
                   accent: Commons.Color.accent
-                  fontFamily: root.bar.fontFamily
+                  fontFamily: root.panelFontFamily
                   onModified: function(v) { root.green = v; root.queueApply() }
                 }
               }
@@ -1234,7 +1236,7 @@ Panel {
               height: blueInner.implicitHeight + Style.spacing.controlGap
               hasCursor: root.cursorActive && root.focusSection === "color" && root.selectedIndex === 2
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(blueRow)
-              foreground: root.bar.foreground
+              foreground: root.panelForeground
               outline: true
 
               Row {
@@ -1249,8 +1251,8 @@ Panel {
                 Text {
                   id: blueLabel
                   text: "B"
-                  color: root.bar.foreground
-                  font.family: root.bar.fontFamily
+                  color: root.panelForeground
+                  font.family: root.panelFontFamily
                   font.pixelSize: Style.font.body
                   font.bold: true
                   width: Style.space(14)
@@ -1280,9 +1282,9 @@ Panel {
                   to: 255
                   stepSize: 1
                   fieldWidth: Style.space(58)
-                  foreground: root.bar.foreground
+                  foreground: root.panelForeground
                   accent: Commons.Color.accent
-                  fontFamily: root.bar.fontFamily
+                  fontFamily: root.panelFontFamily
                   onModified: function(v) { root.blue = v; root.queueApply() }
                 }
               }
@@ -1302,7 +1304,7 @@ Panel {
               height: hexField.implicitHeight + Style.spacing.controlGap
               hasCursor: root.cursorActive && root.focusSection === "color" && root.selectedIndex === 3
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(hexRow)
-              foreground: root.bar.foreground
+              foreground: root.panelForeground
               outline: true
 
               TextField {
@@ -1313,7 +1315,7 @@ Panel {
                 anchors.verticalCenter: parent.verticalCenter
                 placeholderText: "#RRGGBB"
                 horizontalAlignment: Text.AlignHCenter
-                foreground: root.bar.foreground
+                foreground: root.panelForeground
                 accent: Commons.Color.accent
                 // Live from channels, but never clobber an in-progress edit.
                 text: hexField.activeFocus ? hexField.text : root.hexValue
