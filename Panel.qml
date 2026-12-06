@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 // Acer keyboard backlight control: brightness (0-100) and static RGB color
@@ -547,8 +548,8 @@ Panel {
             width: parent.width
             implicitHeight: warningMessage.implicitHeight + Style.space(18)
             radius: Style.cornerRadius
-            color: Util.alpha(Color.urgent, 0.10)
-            border.color: Util.alpha(Color.urgent, 0.45)
+            color: Util.alpha(Commons.Color.urgent, 0.10)
+            border.color: Util.alpha(Commons.Color.urgent, 0.45)
             border.width: 1
 
             Row {
@@ -563,7 +564,7 @@ Panel {
               Text {
                 id: warningIcon
                 text: "⚠"
-                color: Color.urgent
+                color: Commons.Color.urgent
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.body
                 anchors.verticalCenter: parent.verticalCenter
@@ -574,7 +575,7 @@ Panel {
                 text: root.availabilityIssue !== ""
                   ? root.availabilityIssue
                   : "Acer keyboard control is unavailable."
-                color: Color.urgent
+                color: Commons.Color.urgent
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.caption
                 wrapMode: Text.Wrap
@@ -1144,7 +1145,7 @@ Panel {
                   stepSize: 1
                   fieldWidth: Style.space(58)
                   foreground: root.bar.foreground
-                  accent: Color.accent
+                  accent: Commons.Color.accent
                   fontFamily: root.bar.fontFamily
                   onModified: function(v) { root.red = v; root.queueApply() }
                 }
@@ -1212,7 +1213,7 @@ Panel {
                   stepSize: 1
                   fieldWidth: Style.space(58)
                   foreground: root.bar.foreground
-                  accent: Color.accent
+                  accent: Commons.Color.accent
                   fontFamily: root.bar.fontFamily
                   onModified: function(v) { root.green = v; root.queueApply() }
                 }
@@ -1280,7 +1281,7 @@ Panel {
                   stepSize: 1
                   fieldWidth: Style.space(58)
                   foreground: root.bar.foreground
-                  accent: Color.accent
+                  accent: Commons.Color.accent
                   fontFamily: root.bar.fontFamily
                   onModified: function(v) { root.blue = v; root.queueApply() }
                 }
@@ -1313,7 +1314,7 @@ Panel {
                 placeholderText: "#RRGGBB"
                 horizontalAlignment: Text.AlignHCenter
                 foreground: root.bar.foreground
-                accent: Color.accent
+                accent: Commons.Color.accent
                 // Live from channels, but never clobber an in-progress edit.
                 text: hexField.activeFocus ? hexField.text : root.hexValue
                 onEditingFinished: root.commitHex(hexField.text)
