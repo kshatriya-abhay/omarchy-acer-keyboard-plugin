@@ -44,13 +44,13 @@ provided by
 Install that module first:
 
 ```bash
-git clone https://github.com/JafarAkhondali/acer-predator-turbo-and-rgb-keyboard-linux-module.git
-cd acer-predator-turbo-and-rgb-keyboard-linux-module
-# Pin to a reviewed snapshot before building (detached HEAD):
-git checkout 49d1d7d1e45755d3cf57e6b438620ec5bfdf0e4d
-make
-sudo ./install.sh
-sudo ./install_service.sh
+# Pinned to a reviewed snapshot; each step runs only if the previous one succeeded.
+git clone https://github.com/JafarAkhondali/acer-predator-turbo-and-rgb-keyboard-linux-module.git \
+  && cd acer-predator-turbo-and-rgb-keyboard-linux-module \
+  && git checkout --detach 49d1d7d1e45755d3cf57e6b438620ec5bfdf0e4d \
+  && make \
+  && sudo ./install.sh \
+  && sudo ./install_service.sh
 ```
 
 > **Disclaimer:** this is a third-party kernel module maintained outside of this
